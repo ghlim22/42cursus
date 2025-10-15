@@ -1,0 +1,1095 @@
+@import "/css/reset.css";
+
+html {
+	/*font-size: 16px;*/
+	font-size: 1vw;
+	/*font-size: 2vh;*/
+}
+
+.rubik-scribble-regular {
+	font-family: "Rubik Scribble", system-ui;
+	font-weight: 400;
+	font-style: normal;
+}
+
+.pangolin-regular {
+	font-family: "Pangolin", system-ui, cursive;
+	font-weight: 400;
+	font-style: normal;
+}
+
+.kirang-haerang-regular {
+	font-family: "Kirang Haerang", system-ui;
+	font-weight: 400;
+	font-style: normal;
+  }
+
+body {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	width: 100vw;
+	height: 100vh;
+	font-family: "Pangolin", "Kirang Haerang", cursive;
+}
+
+#app {
+	display: flex;
+	flex-direction: row;
+
+	justify-content: center;
+}
+
+#left-side {
+	width: 20vw;
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: flex-start;
+}
+
+#left-side * {
+	margin-left: 1rem;
+}
+
+#left-side > :first-child {
+	margin-top: 1rem;
+}
+
+#left-side > :last-child {
+	margin-bottom: 1rem;
+}
+
+#center {
+	width: 60vw;
+	height: 100vh;
+	/*background-color: rgb(170, 170, 170);*/
+	display: flex;
+	flex-direction: column;
+}
+
+#right-side {
+	width: 20vw;
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: flex-end;
+}
+
+#right-side * {
+	margin-right: 1rem;
+}
+
+#right-side > :first-child {
+	margin-top: 1rem;
+}
+
+#right-side > :last-child {
+	margin-bottom: 1rem;
+}
+
+#right-side img {
+	width: 4rem;
+	height: 4rem;
+}
+
+#top {
+	width: inherit;
+	height: 12vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+#main {
+	width: inherit;
+	height: 76vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+#bottom {
+	width: inherit;
+	height: 12vh;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-around;
+	align-items: center;
+	font-size: 3rem;
+	color: blue;
+}
+
+#above {
+	display: none;
+}
+
+#above.not_found {
+	width: 100vw;
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	position: absolute;
+	z-index: 999;
+	background-color: #FFFFFF;
+}
+
+#above.above-on {
+	width: 100vw;
+	height: 100vh;
+	display: flex;
+	position: absolute;
+	z-index: 999;
+	background-color: #FFFFFF;
+}
+
+#above.above-on .result-multi {
+	width: 100vw;
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	font-size: 4rem;
+	color: blue;
+}
+
+#above.outter_setting {
+	width: 50rem;
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	position: absolute;
+	z-index: 999;
+	background-color: rgba(0, 0, 0, 0);
+}
+
+.result-multi-team {
+	display: flex;
+}
+
+.result-multi-user {
+	padding: 4rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.result-multi-user span {
+	font-size: 3rem;
+	color: black;
+	padding: 1.25rem;
+}
+
+.match-1vs1 {
+	width: 50vw;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	box-shadow: 0.3125rem 0.3125rem 0.625rem rgba(0, 0, 0, 0.035);
+	font-size: 3rem;
+	color: #9999FF;
+}
+
+.match-1vs1 .waiting {
+	background-color: #ccccff;
+}
+
+.match-1vs1 span {
+	padding-top: 1.25rem;
+}
+
+.match-multi {
+	width: 50vw;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	box-shadow: 0.3125rem 0.3125rem 0.625rem rgba(0, 0, 0, 0.035);
+	font-size: 3rem;
+	color: #9999FF;
+}
+
+.match-multi .waiting {
+	background-color: #ccccff;
+}
+
+.match-multi span {
+	padding-top: 1.25rem;
+}
+
+.logo-big {
+	font-size: 8rem;
+	font-family: "Rubik Scribble", system-ui;
+	font-weight: 600;
+	color: blue;
+	cursor: pointer;
+}
+
+.logo-small {
+	font-size: 2.5rem;
+	font-family: "Rubik Scribble", system-ui;
+	font-weight: 600;
+	color: blue;
+	cursor: pointer;
+}
+
+.m-button {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	position: relative;
+	margin-top: 0.625rem;
+	cursor: pointer;
+	width: 16.5625rem;
+	height: 6.125rem;
+}
+
+.m-button img {
+	position: absolute;
+	top: 0; /* px */
+	left: 0; /* px */
+	z-index: -1;
+	width: 16.5625rem;
+	height: 6.125rem;
+}
+
+.m-button span {
+	/*position: absolute;*/
+	/*top: 2.1875rem;*/
+	/*z-index: -1;*/
+	color: #444AFF;
+	font-size: 3rem;
+	text-align: center;
+}
+
+.m-button:hover span {
+	color: #EEEEFF;
+	/*transition: ease-in-out 0.1s;*/
+}
+
+.m-button#multi img{
+	transform: rotate(180deg);
+}
+
+.m-button#tournament span{
+	font-size: 2.5rem;
+}
+
+.text-xlarge-48 {
+	font-size: 3rem;
+	color: blue;
+}
+
+.t-button {
+	font-size: 3rem;
+	color: #9999FF;
+	cursor: pointer;
+}
+
+.t-button:hover {
+	color: #7777FF;
+}
+
+#form-join {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	width: 50vw;
+	align-items: center;
+}
+
+#form-join-box {
+	font-size: 2.5rem;
+	display: flex;
+	flex-direction: column;
+	align-content: center;
+	justify-content: center;
+	align-items: center;
+}
+
+#form-join .t-button {
+	font-size: 2.5rem;
+}
+
+#form-join-img-label {
+	display: flex;
+	width: 53.125rem;
+	justify-content: space-evenly;
+	font-size: 2.5rem;
+}
+
+#form-join button {
+	background: none;
+}
+
+#form-login {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	width: 50vw;
+	align-items: center;
+}
+
+#form-login button {
+	background: none;
+}
+
+.type-info {
+	border: none;
+	border-bottom: 0.01rem solid #9999FF;
+	font-size: 2.5rem;
+	text-align: center;
+	/*width: 50%;*/
+	padding-top: 1.5625rem;
+	caret-color: #9999FF;
+	background-color: rgba(0, 0, 0, 0);
+}
+
+.type-info::placeholder {
+	font-size: 2.25rem;
+	color: #9999FF;
+	text-align: center;
+}
+
+.type-nickname {
+	border: none;
+	border-bottom: 0.125rem solid #9999FF;
+	font-size: 3rem;
+	text-align: center;
+	width: 50%;
+	padding-top: 3.125rem;
+	caret-color: #9999FF;
+}
+
+.type-nickname::placeholder {
+	font-size: 2.25rem;
+	color: #9999FF;
+	text-align: center;
+}
+
+#setNick {
+	cursor: pointer;
+	padding-top: 1.5625rem;
+}
+
+.image-profile-large {
+	width: 15.625rem;
+	height: 15.625rem;
+	margin-top: 1.5625rem;
+	border-radius: 70%;
+	overflow: hidden;
+}
+
+.image-profile-small {
+	width: 4rem;
+	height: 4rem;
+	/*margin-top: 1.5625rem;*/
+	border-radius: 70%;
+	overflow: hidden;
+}
+
+.image-profile-middle {
+	width: 11.25rem;
+	height: 11.25rem;
+	/*margin-top: 1.5625rem;*/
+	border-radius: 70%;
+	overflow: hidden;
+}
+
+.image-profile-large img,
+.image-profile-middle img,
+.image-profile-small img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+#setImage {
+	display: flex;
+	justify-content: space-between;
+	width: 15.625rem;
+}
+
+.chooseFile {
+	visibility: hidden;
+}
+
+.p-button-current {
+	border-radius: 3.125rem;
+	border: 0.25rem solid #ccccff;
+}
+
+.p-button-user {
+	border-radius: 3.125rem;
+	background-color: #EEEEFF;
+	color: #7777FF;
+	cursor: pointer;
+}
+
+.p-button-setting {
+	width: 17.5rem;
+	height: 5rem;
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	border-radius: 3.125rem;
+	border: 0.25rem solid #ccccff;
+	font-size: 2.25rem;
+}
+
+#right-side .p-button-setting img{
+	margin-left: 1.25rem;
+	width: 4rem;
+	width: 3rem;
+}
+
+.p-button-setting span{
+	margin-left: 3.125rem;
+}
+
+#left-side.ingame,
+#right-side.ingame {
+	align-content: center;
+	justify-content: space-evenly;
+}
+
+#left-side.ingame *,
+#right-side.ingame * {
+	margin: 0;
+}
+
+#left-side.ingame div:nth-of-type(2),
+#right-side.ingame div:nth-of-type(2) {
+	width: inherit;
+	height: 76vh;
+	background-color: #ccccff;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+
+#right-side.ingame div:nth-of-type(2) img {
+	padding: 1.25rem;
+	cursor: pointer;
+}
+
+
+#top.ingame {
+	width: inherit;
+	height: 12vh;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 2.25rem;
+	color: #7777FF;
+}
+
+#main.ingame {
+	background-color: #9999FF;
+}
+
+.user-profile-1p,
+.user-profile-2p {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+}
+
+.user-profile-1p span,
+.user-profile-2p span {
+	padding: 0.625rem;
+}
+
+.result-1vs1 {
+	width: 100vw;
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	font-size: 4rem;
+	color: blue;
+}
+
+.result-1vs1 span:nth-of-type(2) {
+	font-size: 3rem;
+	color: black;
+	padding: 1.25rem;
+}
+
+#center.multi {
+	width: 76vh;
+}
+
+#left-side.multi,
+#right-side.multi {
+	width: calc((100vw - 76vh) / 2);
+}
+
+#center.multi #top,
+#center.multi #bottom {
+	background-color: #ccccff;
+}
+
+.user-profile-team1,
+.user-profile-team2 {
+	display: flex;
+	width: inherit;
+	align-items: center;
+	font-size: 2.25rem;
+}
+
+#left-side.ingame .user-profile-team1 div,
+#left-side.ingame .user-profile-team1 span {
+	margin-left: 1.5rem;
+	color: blue;
+}
+
+#right-side.ingame .user-profile-team2 span,
+#right-side.ingame .user-profile-team2 div {
+	margin-left: 1.5rem;
+	color: black;
+}
+
+.inner_setting {
+    padding: 1.25rem;
+    border: 0.1875rem solid #9999FF; /* 경계선 추가, 필요 시 제거 가능 */
+	border-radius: 3.125rem;
+	width: 48.75rem;
+	height:36.5625rem;
+	top: 6rem;
+	left: 20rem;
+	/* gap: 1.25rem; */
+	/*opacity: 0; px*/
+	display: flex;
+	justify-content : space-around;
+	background-color: #EEEEFF;
+}
+
+.inner_setting_list {
+    /* padding: 1.25rem; */
+	width: 17.5rem;
+	top: 7rem;
+	left: 21.25rem;
+	gap: 0; /* px */
+	/*opacity: 0; px*/
+    display: flex;
+    align-content: center;
+    align-items: center;
+    flex-direction: column;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+
+.inner_setting_list * {
+	margin-bottom: 0.625rem;
+}
+
+.inner_setting_list::-webkit-scrollbar {
+    width: 0;
+}
+
+.inner_setting_list:hover::-webkit-scrollbar {
+    width: 0.5rem;
+}
+
+.inner_setting_list::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0);
+}
+
+.inner_setting_list::-webkit-scrollbar-thumb {
+	background-color: rgba(119, 119, 255, 0.2);
+}
+
+.inner_setting_top {
+	width: inherit;
+	/*height: 3.125rem;*/
+	height: 5rem;
+	display: flex;
+	align-items: center;
+	align-content: center;
+	justify-content: center;
+	font-size: 2.5rem;
+	color: #444AFF;
+}
+
+.inner_setting_top * {
+	padding-right: 0.625rem;
+}
+
+/* 오른쪽 div 스타일 */
+.inner_setting_window {
+    background-color: #FFFFFF; /* 배경색 추가, 필요 시 변경 가능 */
+    /* padding: 1.25rem; */
+	width: 48.2rem;
+	top: 7rem;
+	left: 40rem;
+	gap: 0; /* px */
+	border-radius: 2.1875rem;
+	/*opacity: 0; px*/
+}
+
+.inner_setting_main {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-top: 2rem;
+}
+
+.inner_setting_window > span:first-child {
+	position: relative;
+	left: 45.8rem;
+	top: 1rem;
+}
+
+.inner_setting_window label {
+	display: inline-block;
+	font-size: 2rem;
+	width: 13rem;
+	margin-top: 2rem;
+	margin-left: 1rem;
+	cursor: pointer;
+}
+
+#form-picture input {
+	display: block;
+}
+
+#form-picture-file-name {
+	display: inline-block;
+	width: 26.8rem;
+	font-size: 2.25rem;
+	text-align: center;
+	margin-top: 1.5625rem;
+	padding: 0.5rem;
+	border: none;
+	color: #9999FF;
+	border-bottom: 0.01rem solid #9999FF;
+}
+
+.inner_setting_window button {
+	margin: 1rem;
+	background-color: rgba(0, 0, 0, 0);
+}
+
+#setting-log {
+    width: 100%; /* 부모 div의 너비에 맞추기 */
+    height: 25rem; /* 원하는 높이 설정 */
+    padding: 0.625rem; /* 텍스트와 테두리 사이의 여백 */
+    box-sizing: border-box; /* padding이 전체 크기에 포함되도록 함 */
+    resize: none; /* 사용자가 크기 조정을 못하게 함, 필요 시 변경 가능 */
+    font-family: Arial, sans-serif; /* 텍스트 스타일 */
+    font-size: 0.875rem;
+}
+
+.inner_profile_top {
+	width: inherit;
+	/*height: 3.125rem;*/
+	height: 5rem;
+	display: flex;
+	justify-content: space-between;
+}
+
+.inner_profile_top div {
+	display: flex;
+	align-items: center;
+	padding: 0.4rem;
+}
+
+.user-button-field img {
+	height: 3rem;
+	padding-right: 2rem;
+	padding-top: 0.8rem;
+	cursor: pointer;
+}
+
+.user-button-field span {
+	padding-right: 0.5rem;
+}
+
+.inner_profile_main {
+	width: inherit;
+	display: flex;
+	justify-content: start;
+	border-bottom: solid 0.5rem #eeeeff;
+	padding-bottom: 1rem;
+}
+
+.inner_profile_main div {
+	margin-right: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+.inner_profile_main span {
+	margin-left: 1.5rem;
+	color: blue;
+	font-size: 2rem;
+}
+
+.inner_profile_log_404 {
+	width: inherit;
+	height: 24rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+
+.inner_profile_log_404 img {
+	width: 10rem;
+	height: 10rem;
+}
+
+.inner_profile_bottom.default {
+
+    width: 100%;
+    height: 24rem;
+    display: flex;
+    /*justify-content: flex-start; div들을 가로로 정렬*/
+	justify-content: center;
+    align-items: flex-start;
+    overflow-y: auto;
+    overflow-x: auto; /* 가로 스크롤바도 필요시 활성화 */
+    font-size: 1.8rem;
+    color: #444AFF;
+    /*gap: 1rem; div 간 간격 추가*/
+
+	/*width: inherit;
+	height: 24rem;
+	display: flex;
+	justify-content: center;
+	font-size: 1.8rem;
+	color: #444AFF;
+	overflow-y: auto;
+	overflow-x: hidden;*/
+}
+
+.inner_profile_bottom div {
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+    overflow: hidden;
+
+	/*height: 24rem;
+	display: flex;
+	flex-direction: column;
+	white-space: nowrap;*/
+}
+
+.inner_profile_log_date {
+	width: 17rem;
+}
+
+.inner_profile_log_game,
+.inner_profile_log_result {
+	width: 8rem;
+	align-items: center;
+}
+
+.inner_profile_log_competitor {
+	width: 11rem;
+	align-items: center;
+}
+
+.inner_profile_bottom div span {
+    display: block;
+    padding: 0.5rem;
+    overflow-x: auto;
+    white-space: nowrap;
+	max-width: 100%;
+
+	/*display: inline-block;
+	max-width: 100%;
+	overflow-x: auto;
+	overflow-y: hidden;
+	white-space: nowrap;
+	padding: 0.5rem;*/
+}
+
+.inner_profile_bottom::-webkit-scrollbar {
+    width: 0;
+}
+
+.inner_profile_bottom:hover::-webkit-scrollbar {
+    width: 0.5rem;
+}
+
+.inner_profile_bottom::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0);
+}
+
+.inner_profile_bottom::-webkit-scrollbar-thumb {
+	background-color: rgba(119, 119, 255, 0.2);
+}
+
+.inner_profile_bottom div span::-webkit-scrollbar {
+    height: 0;
+}
+
+.inner_profile_bottom div span:hover::-webkit-scrollbar {
+    height: 0.15rem;
+}
+
+.inner_profile_bottom div span::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0);
+}
+
+.inner_profile_bottom div span::-webkit-scrollbar-thumb {
+	background-color: rgba(119, 119, 255, 0.2);
+}
+
+.inner_profile_log_head {
+	/*width: inherit;*/
+	display: inline-block;
+	font-size: 2rem;
+	color: black;
+	margin-top: 0.5rem;
+	margin-bottom: 0.5rem;
+	border-bottom: 0.15rem solid #ccccff;
+}
+
+#chat-log {
+	width: 46.2rem;
+	height: 21rem;
+	border: none;
+	padding: 1rem;
+	resize: none;
+	font-size: 1.5rem;
+	outline: none;
+	line-height: 1.5;
+}
+
+#chat-log::-webkit-scrollbar {
+    width: 0;
+}
+
+#chat-log:hover::-webkit-scrollbar {
+    width: 0.5rem;
+}
+
+#chat-log::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0);
+}
+
+#chat-log::-webkit-scrollbar-thumb {
+	background-color: rgba(119, 119, 255, 0.2);
+}
+
+#chat-message-input {
+	width: 43.9rem;
+	height: 3rem;
+	border-radius: 5rem;
+	border: solid 0.15rem #9999FF;
+	font-size: 1.2rem;
+	padding-left: 2rem;
+	padding-right: 2rem;
+}
+
+#s-button-send,
+#s-button-pong {
+	width: 2.6rem;
+	height: 2.6rem;
+	position: absolute;
+	bottom: 13.1rem;
+}
+
+#s-button-send {
+	right: 27.5rem;
+}
+
+#s-button-pong {
+	/*right: 30.5rem;*/
+	right: 27.5rem;
+}
+
+.in-game {
+	position: relative;
+	/*height: 90vh;*/
+	/*width: 80vw;*/
+	background-size: cover;
+	margin: 0 auto; /* Center horizontally */
+}
+
+#gameCanvas {
+	/*position: absolute;*/
+	/*top: 50%;*/
+	/*left: 37.5%;*/
+	/*transform: translate(-50%, -50%);*/
+	/*width: 75%;
+	height: 100%;*/
+}
+
+.user-profile-1p .image-profile-small {
+    border: 0.25rem solid #FFCCCC;
+}
+
+.user-profile-2p .image-profile-small {
+    border: 0.25rem solid #FFFFFF;
+}
+
+.user-profile-3p .image-profile-small {
+    border: 0.25rem solid #D9F9C5;
+}
+
+.user-profile-4p .image-profile-small {
+    border: 0.25rem solid #F9E5B1;
+}
+
+.tournament-room-container {
+	display: flex;
+	flex-wrap: wrap;
+	width: 40.5rem;
+	height: 28rem;
+	margin-top: 2rem;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+
+.tournament-room-container::-webkit-scrollbar {
+    width: 0;
+}
+
+.tournament-room-container:hover::-webkit-scrollbar {
+    width: 0.5rem;
+}
+
+.tournament-room-container::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0);
+}
+
+.tournament-room-container::-webkit-scrollbar-thumb {
+	background-color: rgba(119, 119, 255, 0.2);
+}
+
+.tournament-room-container.room-centered {
+	justify-content: center;
+	align-items: center;
+}
+
+.tournament-room-container * {
+	margin: 0.5rem;
+}
+
+.tournament-room,
+.tournament-room-add {
+	display: flex;
+	width: 12.5rem;
+	height: 12.5rem;
+	justify-content: center;
+	align-items: center;
+	cursor: pointer;
+}
+
+.tournament-room {
+	color: blue;
+	font-size: 2rem;
+	background-color: #9999FF;
+}
+
+.tournament-room:hover {
+	background-color: #EEEEFF;
+}
+
+.tournament-room-add {
+	color: #9999FF;
+	font-size: 5rem;
+	background-color: #ccccff;
+}
+
+.tournament-room-add:hover {
+	background-color: #EEEEFF;
+}
+
+.add-room-setting-box {
+	width: 100vw;
+	height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.add-room-setting-box div {
+	width: 100vh;
+}
+
+.add-room-setting {
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: center;
+	background-color: #ddddff;
+}
+
+.add-room-setting-top {
+	display: flex;
+	flex-direction: row;
+}
+
+.add-room-setting-top * {
+	padding: 1rem;
+}
+
+.add-room-setting-main {
+	display: flex;
+	justify-content: center;
+	height: 30vh;
+	align-items: center;
+}
+
+.add-room-setting-bottom {
+	display: flex;
+	justify-content: center;
+	height: 30vh;
+	font-size: 2.5rem;
+	align-content: center;
+	color: blue;
+}
+
+.add-room-setting-bottom * {
+	padding-top: 5rem;
+	padding-left: 1.5rem;
+	padding-right: 1.5rem;
+}
+
+.tournament-room-in {
+	display: flex;
+}
+
+.tournament-room-in * {
+	padding: 0.25rem 0.5rem;
+}
+
+.tournament-match-order {
+	width: inherit;
+	height: inherit;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.tournament-match-order div {
+	padding: 3rem;
+	margin: 1rem;
+	background-color: #eeeeff;
+}
+
+.tournament-match-order div t-block {
+	padding: 0.5rem;
+}
+
+.tournament-match-order-final {
+	display: flex;
+	flex-direction: row;
+}

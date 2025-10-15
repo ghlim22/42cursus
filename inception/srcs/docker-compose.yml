@@ -1,0 +1,61 @@
+name: inception
+
+services:
+  mariadb:
+    build: ./requirements/mariadb
+    container_name: mariadb
+    env_file:
+      - .env
+    networks:
+      - intra
+    restart: on-failure
+    volumes:
+      - db-data:/var/lib/mysql
+  nginx:
+    build: ./requirements/nginx
+    container_name: nginx
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      wordpress:
+        condition: service_healthy
+    env_file:
+      - .env
+    networks:
+      - intra
+    restart: on-failure
+    ports:
+      - "443:443"
+    volumes:
+      - web-data:/var/www/html
+  wordpress:
+    build: ./requirements/wordpress
+    container_name: wordpress
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    env_file:
+      - .env
+    networks:
+      - intra
+    restart: on-failure
+    volumes:
+      - web-data:/var/www/html
+
+networks:
+  intra:
+    driver: bridge
+
+volumes:
+  db-data:
+    driver: local
+    driver_opts:
+      device: ${DB_DATA_PATH}
+      type: none
+      o: bind
+  web-data:
+    driver: local
+    driver_opts:
+      device: ${WEB_DATA_PATH}
+      type: none
+      o: bind
